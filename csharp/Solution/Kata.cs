@@ -35,6 +35,13 @@ public class Kata
             x += c;
           }
           sb.Append(x);
+          if (i < message.Length - 1)
+          {
+            if (dict[c].Contains(message[i + 1]))
+            {
+              sb.Append(" ");
+            }
+          }
         }
       }
     }
