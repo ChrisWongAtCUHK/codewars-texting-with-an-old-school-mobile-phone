@@ -18,6 +18,7 @@ public class Kata
     dict['9'] = ['w', 'x', 'y', 'z'];
     dict['*'] = ['-', '+', '='];
     dict['0'] = [' '];
+    bool capital = false;
 
     for (int i = 0; i < message.Length; i++)
     {
@@ -30,6 +31,11 @@ public class Kata
         else if (dict[c].Contains(message[i]))
         {
           string x = "";
+          if (capital)
+          {
+            capital = false;
+            x += "#";
+          }
           for (int j = 0; j < dict[c].IndexOf(message[i]) + 1; j++)
           {
             x += c;
@@ -38,6 +44,27 @@ public class Kata
           if (i < message.Length - 1)
           {
             if (dict[c].Contains(message[i + 1]))
+            {
+              sb.Append(" ");
+            }
+          }
+        }
+        else if (dict[c].Contains(char.ToLower(message[i])))
+        {
+          string x = "";
+          if (!capital)
+          {
+            capital = true;
+            x += "#";
+          }
+          for (int j = 0; j < dict[c].IndexOf(char.ToLower(message[i])) + 1; j++)
+          {
+            x += c;
+          }
+          sb.Append(x);
+          if (i < message.Length - 1)
+          {
+            if (dict[c].Contains(char.ToLower(message[i + 1])) && message[i + 1] != char.ToLower(message[i + 1]))
             {
               sb.Append(" ");
             }
