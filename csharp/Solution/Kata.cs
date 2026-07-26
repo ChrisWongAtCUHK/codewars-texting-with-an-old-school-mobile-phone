@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Text;
 using System.Collections.Generic;
+using System.Text;
 
 public class Kata
 {
@@ -19,6 +19,7 @@ public class Kata
     dict['9'] = ['w', 'x', 'y', 'z'];
     dict['*'] = ['\'', '-', '+', '='];
     dict['0'] = [' '];
+
     bool capital = false;
 
     for (int i = 0; i < message.Length; i++)
@@ -44,7 +45,7 @@ public class Kata
           sb.Append(x);
           if (i < message.Length - 1)
           {
-            if (dict[c].Contains(message[i + 1]))
+            if (dict[c].Contains(message[i + 1]) || message[i + 1] == c)
             {
               sb.Append(" ");
             }
@@ -65,12 +66,16 @@ public class Kata
           sb.Append(x);
           if (i < message.Length - 1)
           {
-            if (dict[c].Contains(char.ToLower(message[i + 1])) && message[i + 1] != char.ToLower(message[i + 1]))
+            if ((dict[c].Contains(char.ToLower(message[i + 1])) && message[i + 1] != char.ToLower(message[i + 1])) || message[i + 1] == c)
             {
               sb.Append(" ");
             }
           }
         }
+      }
+      if (message[i] == '#')
+      {
+        sb.Append("#-");
       }
     }
     return sb.ToString();

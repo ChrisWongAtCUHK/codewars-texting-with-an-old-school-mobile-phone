@@ -17,5 +17,7 @@ public class SolutionTest
         Assert.That(Kata.SendMessage("A-z"), Is.EqualTo("#2**#9999"));
         Assert.That(Kata.SendMessage("1984"), Is.EqualTo("1-9-8-4-"));
         Assert.That(Kata.SendMessage("Big thanks for checking out my kata"), Is.EqualTo("#22#444 4084426655777703336667770222443322255444664066688 806999055282"));
+        Assert.That(Kata.SendMessage("a2D3"), Is.EqualTo("2 2-#3 3-"));
+        Assert.That(Kata.SendMessage(".,?! '-+=*#"), Is.EqualTo("1 11 111 11110* ** *** **** *-#-"));
     }
 }
