@@ -16,7 +16,7 @@ public class Kata
     dict['7'] = ['p', 'q', 'r', 's'];
     dict['8'] = ['t', 'u', 'v'];
     dict['9'] = ['w', 'x', 'y', 'z'];
-    dict['*'] = ['-', '+', '='];
+    dict['*'] = ['\'', '-', '+', '='];
     dict['0'] = [' '];
     bool capital = false;
 
@@ -31,7 +31,7 @@ public class Kata
         else if (dict[c].Contains(message[i]))
         {
           string x = "";
-          if (capital)
+          if (capital && !dict['1'].Contains(message[i]) && !dict['*'].Contains(message[i]) && !dict['0'].Contains(message[i]))
           {
             capital = false;
             x += "#";
