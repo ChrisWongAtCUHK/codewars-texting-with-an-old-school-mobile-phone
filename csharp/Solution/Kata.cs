@@ -1,10 +1,43 @@
 ﻿using System;
+using System.Text;
 
 public class Kata
 {
-    public static string SendMessage(string message)
+  public static string SendMessage(string message)
+  {
+    StringBuilder sb = new();
+    Dictionary<char, List<char>> dict = new();
+    dict['1'] = ['.', ',', '?', '!'];
+    dict['2'] = ['a', 'b', 'c'];
+    dict['3'] = ['d', 'e', 'f'];
+    dict['4'] = ['g', 'h', 'i'];
+    dict['5'] = ['j', 'k', 'l'];
+    dict['6'] = ['m', 'n', 'o'];
+    dict['7'] = ['p', 'q', 'r', 's'];
+    dict['8'] = ['t', 'u', 'v'];
+    dict['9'] = ['w', 'x', 'y', 'z'];
+    dict['*'] = ['-', '+', '='];
+    dict['0'] = [' '];
+
+    for (int i = 0; i < message.Length; i++)
     {
-        // Click click click
-        return message;
+      foreach (var c in dict.Keys)
+      {
+        if (message[i] == c)
+        {
+          sb.Append($"{c}-");
+        }
+        else if (dict[c].Contains(message[i]))
+        {
+          string x = "";
+          for (int j = 0; j < dict[c].IndexOf(message[i]) + 1; j++)
+          {
+            x += c;
+          }
+          sb.Append(x);
+        }
+      }
     }
+    return sb.ToString();
+  }
 }
